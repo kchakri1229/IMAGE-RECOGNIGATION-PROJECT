@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Image Classification System - Upload an image and get instant AI predictions using an advanced CNN model.">
+    <title>AI Image Classifier</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/dist/css/box.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-slate-900 sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}" id="nav-brand">
+                <div class="brand-icon me-2">
+                    <i class="fa-solid fa-brain-circuit text-primary-custom"></i>
+                </div>
+                <span class="fw-bold tracking-tight">AI<span class="text-primary-custom">Classifier</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" id="nav-toggle">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="{{ url_for('index') }}#home" id="nav-link-home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="{{ url_for('index') }}#about" id="nav-link-about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="{{ url_for('index') }}#features" id="nav-link-features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="{{ url_for('index') }}#history-section" id="nav-link-history">History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-3" href="{{ url_for('index') }}#contact" id="nav-link-contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn btn-primary btn-nav px-4 py-2 rounded-pill shadow-sm" href="{{ url_for('predict') }}" id="nav-btn-predict">
+                            <i class="fa-solid fa-cloud-arrow-up me-2"></i>Predict Now
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Block -->
+    <main class="min-vh-100">
+        <!-- Flask Flash Messages -->
+        <div class="container mt-4">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show shadow-sm rounded-4 border-0 d-flex align-items-center p-3" role="alert">
+                            {% if category == 'success' %}
+                                <i class="fa-solid fa-circle-check fs-4 me-3 text-success"></i>
+                            {% elif category == 'danger' or category == 'error' %}
+                                <i class="fa-solid fa-circle-exclamation fs-4 me-3 text-danger"></i>
+                            {% else %}
+                                <i class="fa-solid fa-circle-info fs-4 me-3 text-info"></i>
+                            {% endif %}
+                            <div>
+                                {{ message }}
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer py-5" id="contact">
+        <div class="container">
+            <div class="row g-4 justify-content-between">
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand d-flex align-items-center mb-3" href="{{ url_for('index') }}">
+                        <div class="brand-icon me-2">
+                            <i class="fa-solid fa-brain-circuit text-primary-custom fs-3"></i>
+                        </div>
+                        <span class="fw-bold fs-4 text-white">AI<span class="text-primary-custom">Classifier</span></span>
+                    </a>
+                    <p class="text-slate-400 mb-4">
+                        Leveraging deep learning and convolutional neural networks (CNN) to deliver instantaneous, accurate, and scalable image classification models.
+                    </p>
+                    <div class="social-links d-flex gap-3">
+                        <a href="#" class="social-link" aria-label="Github"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="text-white fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="{{ url_for('index') }}#home"><i class="fa-solid fa-chevron-right me-2 text-primary-custom"></i>Home</a></li>
+                        <li><a href="{{ url_for('index') }}#about"><i class="fa-solid fa-chevron-right me-2 text-primary-custom"></i>About</a></li>
+                        <li><a href="{{ url_for('predict') }}"><i class="fa-solid fa-chevron-right me-2 text-primary-custom"></i>Predict</a></li>
+                        <li><a href="{{ url_for('index') }}#features"><i class="fa-solid fa-chevron-right me-2 text-primary-custom"></i>Features</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-12">
+                    <h5 class="text-white fw-bold mb-3">Contact Information</h5>
+                    <ul class="list-unstyled text-slate-400 footer-contact-info">
+                        <li class="mb-3 d-flex align-items-start">
+                            <i class="fa-solid fa-location-dot mt-1 me-3 text-primary-custom"></i>
+                            <span>100 AI Innovation Boulevard, Suite 500, Tech City, TC 94016</span>
+                        </li>
+                        <li class="mb-3 d-flex align-items-center">
+                            <i class="fa-solid fa-phone me-3 text-primary-custom"></i>
+                            <span>+1 (555) 019-2834</span>
+                        </li>
+                        <li class="d-flex align-items-center">
+                            <i class="fa-solid fa-envelope me-3 text-primary-custom"></i>
+                            <span>support@aiclassifier.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="border-slate-800 my-4">
+            
+            <div class="row align-items-center justify-content-between">
+                <div class="col-md-6 text-center text-md-start text-slate-500">
+                    <p class="mb-0">&copy; {{ datetime.now().year if datetime else 2026 }} AI Classifier. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end text-slate-500 mt-2 mt-md-0">
+                    <p class="mb-0">Designed with <i class="fa-solid fa-heart text-danger"></i> for portfolio presentation.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

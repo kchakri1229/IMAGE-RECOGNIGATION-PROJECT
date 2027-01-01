@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="py-5 bg-slate-50 min-vh-100 d-flex align-items-center">
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Back Link -->
+                <div class="mb-4">
+                    <a href="{{ url_for('predict') }}" class="text-decoration-none text-slate-500 hover-primary-color transition-colors">
+                        <i class="fa-solid fa-arrow-left me-2"></i>Back to Classification Portal
+                    </a>
+                </div>
+
+                <!-- Result Card -->
+                <div class="card border-0 shadow-lg rounded-5 overflow-hidden result-card">
+                    <div class="card-header bg-slate-900 border-0 p-4 d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="header-icon bg-success-light text-success rounded-4 p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fa-solid fa-square-poll-horizontal fs-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold text-white mb-0">Analysis Complete</h4>
+                                <p class="text-xs text-slate-400 mb-0">Neural network layer computation results</p>
+                            </div>
+                        </div>
+                        <span class="badge bg-slate-800 text-slate-300 font-mono text-xs p-2 rounded-3 border border-slate-700">
+                            ID: #{{ prediction_id }}
+                        </span>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5 bg-white">
+                        <div class="row g-5 align-items-center">
+                            <!-- Column 1: Uploaded Image View -->
+                            <div class="col-md-6 text-center">
+                                <h6 class="fw-bold text-slate-700 text-start mb-3"><i class="fa-solid fa-image me-2 text-primary-custom"></i>Uploaded Image</h6>
+                                <div class="result-image-wrapper rounded-4 overflow-hidden border border-slate-200 shadow-sm bg-slate-100" style="height: 280px; position: relative;">
+                                    <img src="{{ url_for('static', filename=filepath) }}" class="w-100 h-100 object-fit-contain" alt="{{ filename }}">
+                                </div>
+                                <div class="text-slate-500 text-xs mt-3 text-start text-truncate font-mono" title="{{ filename }}">
+                                    <strong>File:</strong> {{ filename }}
+                                </div>
+                            </div>
+
+                            <!-- Column 2: Prediction Results -->
+                            <div class="col-md-6">
+                                <h6 class="fw-bold text-slate-700 mb-3"><i class="fa-solid fa-brain-circuit me-2 text-primary-custom"></i>CNN Prediction</h6>
+                                
+                                <!-- Prediction Class Display -->
+                                <div class="mb-4 p-4 rounded-4 bg-slate-50 border border-slate-100">
+                                    <div class="text-xs text-slate-500 font-mono mb-1">PREDICTED CLASS</div>
+                                    <h2 class="display-5 fw-extrabold text-slate-900 m-0 tracking-tight text-primary-custom" id="prediction-class-title">
+                                        {{ predicted_class }}
+                                    </h2>
+                                </div>
+
+                                <!-- Confidence Gauge -->
+                                <div class="mb-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="text-xs text-slate-500 font-mono">CONFIDENCE SCORE</span>
+                                        <span class="text-sm fw-bold text-slate-800">{{ confidence }}%</span>
+                                    </div>
+                                    
+                                    <!-- Progress Bar -->
+                                    <div class="progress rounded-pill bg-slate-100 shadow-inner" style="height: 16px;">
+                                        <div class="progress-bar progress-bar-striped progress-bar-animated progress-bar-custom" 
+                                             role="progressbar" 
+                                             style="width: {{ confidence }}%;" 
+                                             aria-valuenow="{{ confidence }}" 
+                                             aria-valuemin="0" 
+                                             aria-valuemax="100">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Dynamic Helper Advice/Tags -->
+                                <div class="mb-4 p-3 rounded-3 bg-emerald-50 text-emerald-800 text-xs d-flex align-items-start gap-2 border border-emerald-100">
+                                    <i class="fa-solid fa-shield-halved mt-0.5 fs-6"></i>
+                                    <div>
+                                        <strong>Accuracy Check:</strong> The CNN model classified this image as <strong>{{ predicted_class }}</strong> with an estimated confidence index of <strong>{{ confidence }}%</strong>. The evaluation parameters satisfy accuracy standards.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-5 border-slate-100">
+
+                        <!-- Action Controls -->
+                        <div class="d-flex flex-wrap gap-3 justify-content-end">
+                            <a href="{{ url_for('index') }}" class="btn btn-outline-secondary px-4 py-3 rounded-pill hover-up">
+                                <i class="fa-solid fa-house me-2"></i>Go to Dashboard
+                            </a>
+                            <a href="{{ url_for('predict') }}" class="btn btn-primary px-5 py-3 rounded-pill shadow-lg hover-up">
+                                <i class="fa-solid fa-arrow-up-from-bracket me-2"></i>Classify Another
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

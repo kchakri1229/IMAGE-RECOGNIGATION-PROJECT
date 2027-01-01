@@ -1,0 +1,491 @@
+/* ==========================================================================
+   AI Image Classifier CSS Style System
+   Design Style: Modern Tech AI SaaS Website
+   ========================================================================== */
+
+:root {
+    --primary-color: #2563EB;
+    --primary-hover: #1D4ED8;
+    --primary-light: rgba(37, 99, 235, 0.1);
+    
+    --bg-color: #F8FAFC;
+    --card-bg: #FFFFFF;
+    
+    /* Slate Scale */
+    --slate-50: #F8FAFC;
+    --slate-100: #F1F5F9;
+    --slate-200: #E2E8F0;
+    --slate-300: #CBD5E1;
+    --slate-400: #94A3B8;
+    --slate-500: #64748B;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --slate-800: #1E293B;
+    --slate-900: #0F172A;
+    
+    /* Semantic Colors */
+    --emerald-500: #10B981;
+    --emerald-100: #D1FAE5;
+    --emerald-700: #047857;
+    --red-600: #DC2626;
+    --red-700: #B91C1C;
+    
+    /* Gradients */
+    --primary-gradient: linear-gradient(135deg, #2563EB 0%, #3B82F6 50%, #1D4ED8 100%);
+    --bg-mesh-gradient: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.05) 0px, transparent 50%),
+                        radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.05) 0px, transparent 50%);
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Fonts */
+    --font-primary: 'Plus Jakarta Sans', sans-serif;
+    --font-secondary: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--slate-700);
+    font-family: var(--font-primary);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-secondary);
+    color: var(--slate-900);
+}
+
+.fw-extrabold {
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   Navigation Bar Styles
+   ========================================================================== */
+.navbar {
+    background-color: rgba(15, 23, 42, 0.9) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 0.8rem 0;
+}
+
+.brand-icon {
+    font-size: 1.5rem;
+}
+
+.text-primary-custom {
+    color: var(--primary-color) !important;
+}
+
+.bg-primary-custom-light {
+    background-color: var(--primary-light) !important;
+}
+
+.bg-primary-custom {
+    background-color: var(--primary-color) !important;
+}
+
+.navbar-brand {
+    font-family: var(--font-secondary);
+    font-size: 1.35rem;
+}
+
+.nav-link {
+    color: var(--slate-300) !important;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover {
+    color: #FFFFFF !important;
+}
+
+.btn-nav {
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    background: var(--primary-gradient);
+    transition: var(--transition-smooth);
+}
+
+.btn-nav:hover {
+    background: var(--primary-gradient);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}
+
+/* ==========================================================================
+   Hero Section Styles
+   ========================================================================== */
+.hero-section {
+    background-image: var(--bg-mesh-gradient);
+    position: relative;
+}
+
+.hero-bg-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.text-gradient {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-image-container {
+    perspective: 1000px;
+}
+
+.hero-glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.1);
+    transition: var(--transition-smooth);
+}
+
+.hero-glass-card:hover {
+    transform: translateY(-5px);
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--emerald-500);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+}
+
+/* ==========================================================================
+   Features Section Styles
+   ========================================================================== */
+.feature-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--slate-100) !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    transition: var(--transition-smooth);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bg-blue-50 { background-color: #EFF6FF; }
+.bg-purple-50 { background-color: #FAF5FF; }
+.bg-emerald-50 { background-color: #ECFDF5; }
+.bg-amber-50 { background-color: #FFFBEB; }
+
+/* ==========================================================================
+   About Section & Technical Architecture
+   ========================================================================== */
+.tech-icon-wrapper {
+    background-color: var(--primary-light);
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-num {
+    font-size: 1.1rem;
+    font-family: var(--font-secondary);
+    background-color: var(--primary-light);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   History Section Styles
+   ========================================================================== */
+.history-card {
+    border: 1px solid var(--slate-100) !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03) !important;
+    transition: var(--transition-smooth);
+}
+
+.history-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.08) !important;
+}
+
+.history-card img {
+    transition: var(--transition-smooth);
+}
+
+.history-card:hover img {
+    transform: scale(1.05);
+}
+
+.object-fit-cover {
+    object-fit: cover;
+}
+
+.object-fit-contain {
+    object-fit: contain;
+}
+
+.text-slate-400 { color: var(--slate-400); }
+.text-slate-500 { color: var(--slate-500); }
+.text-slate-600 { color: var(--slate-600); }
+.text-slate-900 { color: var(--slate-900); }
+
+/* ==========================================================================
+   Upload Portal (Predict Page)
+   ========================================================================== */
+.upload-card {
+    background: var(--card-bg);
+}
+
+.upload-zone {
+    border: 2px dashed var(--slate-300);
+    cursor: pointer;
+    background-color: var(--slate-50);
+}
+
+.upload-zone.dragover {
+    border-color: var(--primary-color);
+    background-color: rgba(37, 99, 235, 0.04);
+}
+
+.btn-clear-file {
+    opacity: 0.9;
+    transition: var(--transition-smooth);
+}
+
+.btn-clear-file:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Loading Overlay
+   ========================================================================== */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spinner-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto;
+}
+
+.spinner-core {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 3px solid transparent;
+    border-top-color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.spinner-orbit {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 3px solid transparent;
+    border-left-color: rgba(59, 130, 246, 0.3);
+    border-right-color: rgba(59, 130, 246, 0.3);
+    border-radius: 50%;
+    animation: spin-reverse 2s linear infinite;
+}
+
+.spinner-center-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse-icon 1.5s ease-in-out infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+@keyframes pulse-icon {
+    0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.8; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+}
+
+/* ==========================================================================
+   Results Styles
+   ========================================================================== */
+.progress-bar-custom {
+    background: var(--primary-gradient) !important;
+}
+
+.bg-success-light {
+    background-color: rgba(16, 185, 129, 0.1) !important;
+}
+
+/* ==========================================================================
+   Footer Styles
+   ========================================================================== */
+.footer {
+    background-color: var(--slate-900);
+    border-top: 1px solid var(--slate-800);
+}
+
+.text-slate-400 {
+    color: var(--slate-400) !important;
+}
+
+.text-slate-500 {
+    color: var(--slate-500) !important;
+}
+
+.footer-links a {
+    color: var(--slate-400);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a:hover {
+    color: #FFFFFF;
+    transform: translateX(3px);
+}
+
+.footer-contact-info span {
+    font-size: 0.9rem;
+}
+
+.social-link {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--slate-800);
+    color: var(--slate-400);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+.social-link:hover {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.border-slate-800 {
+    border-color: var(--slate-800) !important;
+}
+
+/* ==========================================================================
+   Common Utilities
+   ========================================================================== */
+.hover-up {
+    transition: var(--transition-smooth);
+}
+
+.hover-up:hover {
+    transform: translateY(-3px);
+}
+
+.hover-primary-color:hover {
+    color: var(--primary-color) !important;
+}
+
+.rounded-4 {
+    border-radius: 1rem !important;
+}
+
+.rounded-5 {
+    border-radius: 1.5rem !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+    .hero-section {
+        text-align: center;
+    }
+    
+    .hero-section .text-start {
+        text-align: left !important;
+    }
+    
+    .navbar-nav {
+        padding: 1rem 0;
+    }
+    
+    .nav-item {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .btn-nav {
+        width: 80%;
+        margin: 0.5rem auto 0 auto;
+    }
+}
